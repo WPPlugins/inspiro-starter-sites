@@ -68,7 +68,7 @@ class Inspiro_Starter_Sites_Importer_Setup {
 				'name'     => 'WPZOOM Forms',
 				'slug'     => 'wpzoom-forms',
 				'desc'     => 'Helps you create customizable contact forms and integrate them seamlessly into your WordPress site.',
-				'required' => false,
+				'required' => true,
 			],
 		];
 
@@ -85,34 +85,33 @@ class Inspiro_Starter_Sites_Importer_Setup {
 				'name'     => 'Video Popup Block by WPZOOM',
 				'slug'     => 'wpzoom-video-popup-block',
 				'desc'     => 'Enables you to embed engaging video popups on your WordPress site effortlessly.',
-				'required' => false,
+				'required' => true,
 			];
 			$theme_plugins[] =  [
 				'name'     => 'WPZOOM Portfolio',
 				'slug'     => 'wpzoom-portfolio',
 				'desc'     => 'Showcases your projects in a professional and visually appealing portfolio layout.',
-				'required' => false,
+				'required' => true,
 			];
 		} elseif ( $import_step === '1' ) {
-
 
 			$theme_plugins[] =  [
 				'name'     => 'Elementor',
 				'slug'     => 'elementor',
 				'desc'     => 'The most popular page builder for WordPress that allows users to design custom layouts with a drag-and-drop interface.',
-				'required' => false,
+				'required' => true,
 			];
 			$theme_plugins[] = [
 			'name'     => 'Elementor Addons by WPZOOM',
 			'slug'     => 'wpzoom-elementor-addons',
 			'desc'     => 'Enhances Elementor with additional widgets and features for expanded design functionality.',
-			'required' => false,
+			'required' => true,
 			];
 			$theme_plugins[] =  [
 				'name'     => 'WPZOOM Portfolio',
 				'slug'     => 'wpzoom-portfolio',
 				'desc'     => 'Showcases your projects in a professional and visually appealing portfolio layout.',
-				'required' => false,
+				'required' => true,
 			];
 		} elseif ( $import_step === '2' ) {
 
@@ -120,10 +119,34 @@ class Inspiro_Starter_Sites_Importer_Setup {
 				'name'     => 'WooCommerce',
 				'slug'     => 'woocommerce',
 				'desc'     => 'The leading e-commerce plugin for WordPress, enabling users to build and manage online stores effortlessly.',
-				'required' => false,
+				'required' => true,
 			];
-			}
-		}
+
+		} elseif ( $import_step === '4' || $import_step === '5' ) {
+
+            $theme_plugins[] =  [
+                'name'     => 'WPZOOM Portfolio',
+                'slug'     => 'wpzoom-portfolio',
+                'desc'     => 'Showcases your projects in a professional and visually appealing portfolio layout.',
+                'required' => true,
+            ];
+
+            $theme_plugins[] =  [
+                'name'     => 'The Icon Block',
+                'slug'     => 'icon-block',
+                'desc'     => 'Easily add SVG icons and graphics to the WordPress block editor.',
+                'required' => true,
+            ];
+        } elseif ( $import_step === '3' ) {
+
+            $theme_plugins[] =  [
+                'name'     => 'The Icon Block',
+                'slug'     => 'icon-block',
+                'desc'     => 'Easily add SVG icons and graphics to the WordPress block editor.',
+                'required' => true,
+            ];
+        }
+    }
 		return array_merge( $plugins, $theme_plugins );
 	  
 	}
@@ -134,7 +157,7 @@ class Inspiro_Starter_Sites_Importer_Setup {
 
 		return [
 			[	'import_id'                  => 'inspiro-lite-blocks',
-				'import_file_name'           => 'Inspiro Lite - Gutenberg Blocks',
+				'import_file_name'           => 'Business / Portfolio (Block Editor)',
 				'import_file_url'            => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-blocks.xml',
 				'import_widget_file_url'     => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-widgets.wie',
 				'import_customizer_file_url' => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-customizer.dat',
@@ -143,22 +166,49 @@ class Inspiro_Starter_Sites_Importer_Setup {
 			],
 			[	
 				'import_id'                  => 'inspiro-lite',
-				'import_file_name'           => 'Inspiro Lite - Elementor',
+				'import_file_name'           => 'Business / Portfolio (Elementor)',
 				'import_file_url'            => 'https://www.wpzoom.com/downloads/xml/inspiro-lite.xml',
 				'import_widget_file_url'     => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-widgets.wie',
-				'import_customizer_file_url' => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-customizer.dat',
+				'import_customizer_file_url' => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-elementor.dat',
 				'import_preview_image_url'   => $demos_preview_url .  'inspiro-lite-elementor-1.png',
 				'preview_url'                => 'https://demo.wpzoom.com/inspiro-lite/',
 			],
 			[	
 				'import_id'                  => 'inspiro-lite-woo',
-				'import_file_name'           => 'Inspiro Lite - WooCommerce Shop',
+				'import_file_name'           => 'WooCommerce Shop',
 				'import_file_url'            => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-woo.xml',
 				'import_widget_file_url'     => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-woo-widgets.wie',
 				'import_customizer_file_url' => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-woo.dat',
 				'import_preview_image_url'   => $demos_preview_url .  'inspiro-lite-woo.png',
 				'preview_url'                => 'https://demo.wpzoom.com/inspiro-lite-woo/',
 			],
+            [
+                'import_id'                  => 'inspiro-lite-medical',
+                'import_file_name'           => 'Medical / Doctor (Lite)',
+                'import_file_url'            => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-medical.xml',
+                'import_widget_file_url'     => 'https://www.wpzoom.com/downloads/xml/medical.wie',
+                'import_customizer_file_url' => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-medical.dat',
+                'import_preview_image_url'   => $demos_preview_url .  'medical.png',
+                'preview_url'                => 'https://demo.wpzoom.com/inspiro-lite-medical/',
+            ],
+            [
+                'import_id'                  => 'inspiro-lite-freelancer',
+                'import_file_name'           => 'Freelancer (One-Page)',
+                'import_file_url'            => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-freelancer.xml',
+                'import_widget_file_url'     => 'https://www.wpzoom.com/downloads/xml/freelancer.wie',
+                'import_customizer_file_url' => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-freelancer1.dat',
+                'import_preview_image_url'   => $demos_preview_url .  'freelancer.png',
+                'preview_url'                => 'https://demo.wpzoom.com/inspiro-lite-freelancer/',
+            ],
+            [
+                'import_id'                  => 'inspiro-lite-freelancer-grey',
+                'import_file_name'           => 'Freelancer #2 (One-Page)',
+                'import_file_url'            => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-freelancer2.xml',
+                'import_widget_file_url'     => 'https://www.wpzoom.com/downloads/xml/freelancer2.wie',
+                'import_customizer_file_url' => 'https://www.wpzoom.com/downloads/xml/inspiro-lite-freelancer2.dat',
+                'import_preview_image_url'   => $demos_preview_url .  'freelancer2.png',
+                'preview_url'                => 'https://demo.wpzoom.com/inspiro-lite-freelancer-blocks/',
+            ],
 		];
 	}
 
@@ -174,25 +224,70 @@ class Inspiro_Starter_Sites_Importer_Setup {
 				'purchase' => 'https://www.wpzoom.com/themes/inspiro/',
 				'demos' => array(
 					array(
-						'import_file_name'           => 'Agency / Business (new)',
-						'import_preview_image_url'   => $demos_preview_url . 'site-layout_agency-dark.png',
-						'preview_url'                => 'https://demo.wpzoom.com/inspiro-agency2/',
-					),
-					array(
-						'import_file_name'           => 'Premium Demo',
+						'import_file_name'           => 'Business / Portfolio',
 						'import_preview_image_url'   => $demos_preview_url .  'home-thumb.png',
 						'preview_url'                => 'https://demo.wpzoom.com/inspiro/',
 					),
+                    array(
+                        'import_file_name'           => 'Business / Portfolio (Blocks)',
+                        'import_preview_image_url'   => 'https://www.wpzoom.com/wp-content/uploads/2024/12/inspiro-pp-blocks-1.png',
+                        'preview_url'                => 'https://demo.wpzoom.com/inspiro-premium-blocks/',
+                    ),
+                    array(
+                        'import_file_name'           => 'Persona',
+                        'import_preview_image_url'   => 'https://wpzoom.s3.us-east-1.amazonaws.com/elementor/templates/assets/thumbs/inspiro/inspiro-persona/home-thumb.png',
+                        'preview_url'                => 'https://demo.wpzoom.com/inspiro-persona/',
+                    ),
 					array(
 						'import_file_name'           => 'Video Production',
 						'import_preview_image_url'   => $demos_preview_url . 'home-video-thumb.png',
 						'preview_url'                => 'https://demo.wpzoom.com/inspiro-video/',
 					),
+                    array(
+                        'import_file_name'           => 'Video Portfolio (Blocks)',
+                        'import_preview_image_url'   => 'https://www.wpzoom.com/wp-content/uploads/2025/02/inspiro-video-blocks.png',
+                        'preview_url'                => 'https://demo.wpzoom.com/inspiro-video-blocks/',
+                    ),
 					array(
 						'import_file_name'           => 'Video Production #2',
 						'import_preview_image_url'   => $demos_preview_url . 'home-video2-thumb.png',
 						'preview_url'                => 'https://demo.wpzoom.com/inspiro-video2/',
 					),
+                    array(
+                        'import_file_name'           => 'Agency / Business',
+                        'import_preview_image_url'   => $demos_preview_url . 'home-agency-thumb.png',
+                        'preview_url'                => 'https://demo.wpzoom.com/inspiro-agency/',
+                    ),
+                    array(
+                        'import_file_name'           => 'Agency / Business #2',
+                        'import_preview_image_url'   => $demos_preview_url . 'site-layout_agency-dark.png',
+                        'preview_url'                => 'https://demo.wpzoom.com/inspiro-agency2/',
+                    ),
+                    array(
+                        'import_file_name'           => 'Finance / Tech',
+                        'import_preview_image_url'   => 'https://wpzoom.s3.us-east-1.amazonaws.com/elementor/templates/assets/thumbs/inspiro/inspiro-finance/home-thumb.png',
+                        'preview_url'                => 'https://demo.wpzoom.com/inspiro-finance/',
+                    ),
+                    array(
+                        'import_file_name'           => 'Shop / WooCommerce',
+                        'import_preview_image_url'   => $demos_preview_url .  'shop-home-thumb.png',
+                        'preview_url'                => 'https://demo.wpzoom.com/inspiro-shop/',
+                    ),
+                    array(
+                        'import_file_name'           => 'Jewelry Shop / WooCommerce',
+                        'import_preview_image_url'   => $demos_preview_url . 'home-thumb5.png',
+                        'preview_url'                => 'https://demo.wpzoom.com/inspiro-jewelry2/',
+                    ),
+                    array(
+                        'import_file_name'           => 'Wellness / Spa',
+                        'import_preview_image_url'   => $demos_preview_url . 'home-thumb6.png',
+                        'preview_url'                => 'https://demo.wpzoom.com/inspiro-wellness/',
+                    ),
+                    array(
+                        'import_file_name'           => 'Medical / Doctor',
+                        'import_preview_image_url'   => 'https://wpzoom.s3.us-east-1.amazonaws.com/elementor/templates/assets/thumbs/inspiro/inspiro-medical/home-thumb.png',
+                        'preview_url'                => 'https://demo.wpzoom.com/inspiro-medical/',
+                    ),
 					array(
 						'import_file_name'           => 'Kids Summer Camp',
 						'import_preview_image_url'   => $demos_preview_url . 'home-thumb2.png',
@@ -213,25 +308,25 @@ class Inspiro_Starter_Sites_Importer_Setup {
 						'import_preview_image_url'   => $demos_preview_url . 'home-photography-thumb.png',
 						'preview_url'                => 'https://demo.wpzoom.com/inspiro-photography/',
 					),
-					array(
-						'import_file_name'           => 'Agency / Business',
-						'import_preview_image_url'   => $demos_preview_url . 'home-agency-thumb.png',
-						'preview_url'                => 'https://demo.wpzoom.com/inspiro-agency/',
-					),
+                    array(
+                        'import_file_name'           => 'Food Blog',
+                        'import_preview_image_url'   => 'https://www.wpzoom.com/wp-content/uploads/2024/12/inspiro-recipe-1.png',
+                        'preview_url'                => 'https://demo.wpzoom.com/inspiro-recipe/',
+                    ),
+                    array(
+                        'import_file_name'           => 'Coffee Shop',
+                        'import_preview_image_url'   => 'https://wpzoom.s3.us-east-1.amazonaws.com/elementor/templates/assets/thumbs/inspiro/inspiro-coffee/home-thumb.png',
+                        'preview_url'                => 'https://demo.wpzoom.com/inspiro-coffee-shop/',
+                    ),
+                    array(
+                        'import_file_name'           => 'Winery',
+                        'import_preview_image_url'   => 'https://demo.wpzoom.com/inspiro-pro-demo/wp-content/themes/inspiro-pro-select/images/site-layout_winery.png',
+                        'preview_url'                => 'https://demo.wpzoom.com/inspiro-pro-winery/',
+                    ),
 					array(
 						'import_file_name'           => 'Hotel / Real Estate',
 						'import_preview_image_url'   => $demos_preview_url . 'home-hotel-thumb.png',
 						'preview_url'                => 'https://demo.wpzoom.com/inspiro-hotel/',
-					),
-					array(
-						'import_file_name'           => 'Shop / WooCommerce',
-						'import_preview_image_url'   => $demos_preview_url .  'shop-home-thumb.png',
-						'preview_url'                => 'https://demo.wpzoom.com/inspiro-shop/',
-					),
-					array(
-						'import_file_name'           => 'Jewelry Shop / WooCommerce',
-						'import_preview_image_url'   => $demos_preview_url . 'home-thumb5.png',
-						'preview_url'                => 'https://demo.wpzoom.com/inspiro-jewelry2/',
 					),
 					array(
 						'import_file_name'           => 'Restaurant',
@@ -242,11 +337,6 @@ class Inspiro_Starter_Sites_Importer_Setup {
 						'import_file_name'           => 'Events / Conference',
 						'import_preview_image_url'   => $demos_preview_url . 'demo-events.png',
 						'preview_url'                => 'https://demo.wpzoom.com/inspiro-event/',
-					),
-					array(
-						'import_file_name'           => 'Wellness / Spa',
-						'import_preview_image_url'   => $demos_preview_url . 'home-thumb6.png',
-						'preview_url'                => 'https://demo.wpzoom.com/inspiro-wellness/',
 					),
 					array(
 						'import_file_name'           => 'Magazine',
@@ -268,6 +358,11 @@ class Inspiro_Starter_Sites_Importer_Setup {
 						'import_preview_image_url'   => $demos_preview_url . 'home-thumb9.png',
 						'preview_url'                => 'https://demo.wpzoom.com/inspiro-church/',
 					),
+                    array(
+                        'import_file_name'           => 'Charity / NGO',
+                        'import_preview_image_url'   => 'https://demo.wpzoom.com/inspiro-pro-demo/wp-content/themes/inspiro-pro-select/images/inspiro-pro-char.png',
+                        'preview_url'                => 'https://demo.wpzoom.com/inspiro-pro-charity/',
+                    ),
 				),
 			),
 			'ispiro-pro' => array(
